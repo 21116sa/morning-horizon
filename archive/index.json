@@ -1,6 +1,18 @@
 {
   "editions": [
     {
+      "date": "2027-01-02",
+      "issueNumber": 4,
+      "paperName": "晨知报",
+      "file": "archive/2027-01-02.html"
+    },
+    {
+      "date": "2026-12-31",
+      "issueNumber": 3,
+      "paperName": "晨知报",
+      "file": "archive/2026-12-31.html"
+    },
+    {
       "date": "2026-12-30",
       "issueNumber": 2,
       "paperName": "晨知报",

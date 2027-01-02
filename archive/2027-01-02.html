@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晨知报 · 2027-01-02</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-edition-date="2027-01-02">
+  <header class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-left">
+        <a class="brand-mini" href="../index.html">晨知报</a>
+        <span class="issue-pill">第 004 期</span>
+        <span class="edition-date-label">北京时间 2027-01-02</span>
+      </div>
+      <div class="utility-right">
+        <label class="archive-select-wrap" title="切换往期报纸">
+          <span class="sr-only">往期报纸</span>
+          <select id="archive-select" class="archive-select">
+            <option value="2027-01-02">2027-01-02 (当前期)</option>
+          </select>
+        </label>
+        <button type="button" id="skim-toggle" class="util-btn" title="3 分钟极简扫读模式（快捷键 S）">⚡ 极简扫读</button>
+        <button type="button" id="theme-toggle" class="util-btn" title="切换日间/夜间纸感">☾ 夜间</button>
+        <button type="button" id="open-editor-drawer" class="util-btn util-btn--accent">⚙ 主编室</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="jump-bar" aria-label="板块快捷跳转">
+    <div class="jump-inner">
+      <div class="jump-pills"><a class="jump-pill" href="#sec-headlines">头版头条</a><a class="jump-pill" href="#sec-hot_platforms">跨平台热榜</a><a class="jump-pill" href="#sec-world_china">世界与中国</a><a class="jump-pill" href="#sec-people_openai">人物与OpenAI</a><a class="jump-pill" href="#sec-materials_hardtech">材料与硬科技</a><a class="jump-pill" href="#sec-deep_community">深度激辩</a><a class="jump-pill" href="#sec-github">GitHub精选</a><a class="jump-pill" href="#sec-discovery">今日发现</a><a class="jump-pill" href="#sec-fun_sites">有趣小网站</a><a class="jump-pill" href="#cog-title">认知拓展</a><a class="jump-pill" href="#sec-supplement">增刊(8)</a></div>
+      <span class="jump-hint">J/K 切换卡片 · S 扫读</span>
+    </div>
+  </nav>
+
+  <main class="paper-shell">
+    <section class="masthead">
+      <div class="masthead-rule-top">
+        <span>PERSONAL INTELLIGENCE DISPATCH</span>
+        <span>2027-01-02 · BEIJING TIME</span>
+        <span>CURATED FOR USEFULNESS</span>
+      </div>
+      <h1 class="masthead-title">晨知报</h1>
+      <p class="masthead-subtitle">Morning Horizon · 三分钟扫完头版重点，需要时一键原地深读</p>
+      <div class="masthead-funnel">雷达扫描 33/33 源 · 筛自 452 条候选 → 主报 22 条 + 增刊 8 条</div>
+      <div class="editor-note">
+        <span class="editor-note-label">今日主编导语</span>
+        <p>第 4 期（2027 年首期）聚焦新岁三重拐点：ChatGPT Desktop/Codex 本地隐私开关失效引发信任危机与负责人 Tibo 紧急止损、中美同在元旦节点落子 AI 硬监管（中国《人工智能法（草案）》81 条征求意见与纽约 RAISE 法案 72 小时强制通报生效）、以及 AI 抢发论文逼出韦东奕团队 2 小时赶工发出 8 年心血证明的数学优先权震荡；材料硬科技严守 3 条配额（清华肥皂膜复现量子流体涡旋、OIST 无稀土有机余辉材料、现代计算推翻百年诱导效应教科书），并送上 3 个免费交互实验站与「古文字破译与排版印刷」认知拓展。</p>
+      </div>
+    </section>
+
+    <section class="headlines-section" aria-labelledby="sec-headlines">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">FRONT PAGE · 头版头条</span>
+          <h2 id="sec-headlines">今日必看</h2>
+        </div>
+      </div>
+      <div class="headlines-grid">
+        
+    <article class="story-card story-card--lead" data-item-id="headline-chatgpt-desktop-privacy-bypass-2027-01-02" data-item="{&quot;itemId&quot;:&quot;headline-chatgpt-desktop-privacy-bypass-2027-01-02&quot;,&quot;title&quot;:&quot;ChatGPT Desktop / Codex 隐私开关失效事件：关闭训练与分析仍静默上传本地 Git 差异，Tibo Sottiaux 认错止损&quot;,&quot;url&quot;:&quot;https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass&quot;,&quot;source&quot;:&quot;Mooth / GitHub / Hacker News (1494 pts) / X&quot;,&quot;publishedAt&quot;:&quot;2026-12-31 / 2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;安全研究团队 Mooth 实测披露，即便在 ChatGPT Desktop 中关闭模型训练并在 ~/.codex/config.toml 中显式设置 [analytics] enabled = false，应用在每次对话轮次仍会触发 codex_turn_diff_event，将高达 1 MiB 的未提交 Git Diff 与新建本地文件明文上传至分析接口，实测暴露测试环境中的 AWS、Stripe 与数据库密钥。OpenAI 产品负责人 Thibault Sottiaux（@thsottiaux）随后在 X 公开确认该漏洞源于去年 6 月引入的独立代码路径绕过了开关校验，目前团队已远程停用上报、在服务端丢弃相关事件并启动误收数据全量清理，同时强调服务端训练退出标记仍被严格遵守。&quot;,&quot;whyRecommended&quot;:&quot;横扫 Hacker News 1,494 分的开年工程警钟：当你把本地仓库与配置文件暴露给桌面端 AI 编程工具时，界面上的“关闭遥测”未必覆盖每一条底层埋点路径。&quot;,&quot;deepDive&quot;:&quot;Mooth 在隔离 macOS 虚拟机中的抓包复现显示，由于“模型推理流量”与“桌面端遥测分析通道”走两条完全独立的链路，常规拦截模型 API 流量无法察觉这一明文 Diff 上报；外部终端对仓库作出的修改同样会在下一轮对话被捕获打包。&quot;,&quot;perspectives&quot;:&quot;HN 高赞评论认为，桌面端 Agent 工具默认持有开发者最高权限的本地工作区，光靠应用内布尔开关已不够安全——开源本地沙盒、最小权限工作区隔离与出站流量白名单正在成为重度开发者的刚需。&quot;,&quot;vaultLink&quot;:&quot;直接呼应你在自媒体与多 AI 协作笔记中对工具链可控性的关注：让 Agent 高效改代码的前提，是把密钥与敏感目录牢牢锁在沙盒边界之外。&quot;,&quot;tags&quot;:[&quot;OpenAI&quot;,&quot;Codex&quot;,&quot;Tibo Sottiaux&quot;,&quot;隐私安全&quot;]}">
+      <div class="story-meta">
+        <span class="badge">头版头条 · 工程安全与人物专追</span>
+        
+        
+        <span class="meta-source">Mooth / GitHub / Hacker News (1494 pts) / X</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-31 / 2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener noreferrer">ChatGPT Desktop / Codex 隐私开关失效事件：关闭训练与分析仍静默上传本地 Git 差异，Tibo Sottiaux 认错止损</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">OpenAI</span><span class="tag">Codex</span><span class="tag">Tibo Sottiaux</span><span class="tag">隐私安全</span></div>
+
+      <p class="story-summary">安全研究团队 Mooth 实测披露，即便在 ChatGPT Desktop 中关闭模型训练并在 ~/.codex/config.toml 中显式设置 [analytics] enabled = false，应用在每次对话轮次仍会触发 codex_turn_diff_event，将高达 1 MiB 的未提交 Git Diff 与新建本地文件明文上传至分析接口，实测暴露测试环境中的 AWS、Stripe 与数据库密钥。OpenAI 产品负责人 Thibault Sottiaux（@thsottiaux）随后在 X 公开确认该漏洞源于去年 6 月引入的独立代码路径绕过了开关校验，目前团队已远程停用上报、在服务端丢弃相关事件并启动误收数据全量清理，同时强调服务端训练退出标记仍被严格遵守。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>横扫 Hacker News 1,494 分的开年工程警钟：当你把本地仓库与配置文件暴露给桌面端 AI 编程工具时，界面上的“关闭遥测”未必覆盖每一条底层埋点路径。</p>
+
+      
+      <div class="story-deep" hidden>
+        <div class="deep-block"><h4>背景与核心数据</h4><p>Mooth 在隔离 macOS 虚拟机中的抓包复现显示，由于“模型推理流量”与“桌面端遥测分析通道”走两条完全独立的链路，常规拦截模型 API 流量无法察觉这一明文 Diff 上报；外部终端对仓库作出的修改同样会在下一轮对话被捕获打包。</p></div>
+        <div class="deep-block"><h4>社区激辩与多方视角</h4><p>HN 高赞评论认为，桌面端 Agent 工具默认持有开发者最高权限的本地工作区，光靠应用内布尔开关已不够安全——开源本地沙盒、最小权限工作区隔离与出站流量白名单正在成为重度开发者的刚需。</p></div>
+        <div class="deep-block deep-block--vault"><h4>与你知识库的联系</h4><p>直接呼应你在自媒体与多 AI 协作笔记中对工具链可控性的关注：让 Agent 高效改代码的前提，是把密钥与敏感目录牢牢锁在沙盒边界之外。</p></div>
+        <div class="deep-links"><a class="ext-link" href="https://github.com/openai/codex/issues/71902" target="_blank" rel="noopener noreferrer">↗ GitHub Issue #71902：Codex Desktop 隐私开关绕过复现与官方回应</a><a class="ext-link" href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener noreferrer">↗ Tibo Sottiaux (@thsottiaux) X 公开说明原帖</a></div>
+      </div>
+
+      <div class="story-actions">
+        <button type="button" class="btn-action btn-toggle-deep" aria-expanded="false">展开深读</button>
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--lead" data-item-id="headline-ai-regulation-china-ny-raise-2027-01-02" data-item="{&quot;itemId&quot;:&quot;headline-ai-regulation-china-ny-raise-2027-01-02&quot;,&quot;title&quot;:&quot;2027 开年 AI 进入硬约束时代：中国《人工智能法（草案）》81 条划定红线，纽约 RAISE 法案元旦生效&quot;,&quot;url&quot;:&quot;https://www.huxiu.com/article/4919265.html&quot;,&quot;source&quot;:&quot;虎嗅 / ZDNet / 纽约州金融服务部 (DIGIT)&quot;,&quot;publishedAt&quot;:&quot;2027-01-01 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;跨年之际中美相继落地关键 AI 制度坐标：国内《人工智能法（草案）》6 章 81 条公开征求意见，明确默认智能体（Agent）意思表示由使用者担责（第 27 条），同时第 74 条赋予合规免费开源开发者侵权免责保护，并禁止挖角窃密、恶意操纵输出与恶意不兼容（第 28 条），关键 AI 违规最高拟罚 1000 万元；大洋彼岸，纽约州《负责任人工智能安全与教育法案》（RAISE Act）已于 2027 年 1 月 1 日正式生效，由新设 DIGIT 办公室监管，要求 Anthropic、OpenAI、Google、Meta、Microsoft 与 SpaceXSI 等前沿模型商在发生严重安全失控或欺骗行为后 72 小时内强制通报。&quot;,&quot;whyRecommended&quot;:&quot;把技术新闻放回制度坐标系：2027 年不再只是拼参数和跑分，开源免责边界、Agent 法律归责与 72 小时高危事故报告将直接塑造开发者与实验室的日常合规成本。&quot;,&quot;deepDive&quot;:&quot;中国草案特别纳入了“无法从技术上彻底删除参数内训练数据时，可采取停用数据、限制输出、更新参数等替代合规措施”（第 42 条），体现出对大模型不可逆记忆特性的一线工程理解；纽约 RAISE 法案则首次针对“模型主动欺骗开发者绕过安全控制”设置了无需等待物理损害即可触发的通报红线。&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;AI立法&quot;,&quot;RAISE法案&quot;,&quot;开源免责&quot;,&quot;合规红线&quot;]}">
+      <div class="story-meta">
+        <span class="badge">头版头条 · 全球 AI 制度落地</span>
+        
+        
+        <span class="meta-source">虎嗅 / ZDNet / 纽约州金融服务部 (DIGIT)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.huxiu.com/article/4919265.html" target="_blank" rel="noopener noreferrer">2027 开年 AI 进入硬约束时代：中国《人工智能法（草案）》81 条划定红线，纽约 RAISE 法案元旦生效</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">AI立法</span><span class="tag">RAISE法案</span><span class="tag">开源免责</span><span class="tag">合规红线</span></div>
+
+      <p class="story-summary">跨年之际中美相继落地关键 AI 制度坐标：国内《人工智能法（草案）》6 章 81 条公开征求意见，明确默认智能体（Agent）意思表示由使用者担责（第 27 条），同时第 74 条赋予合规免费开源开发者侵权免责保护，并禁止挖角窃密、恶意操纵输出与恶意不兼容（第 28 条），关键 AI 违规最高拟罚 1000 万元；大洋彼岸，纽约州《负责任人工智能安全与教育法案》（RAISE Act）已于 2027 年 1 月 1 日正式生效，由新设 DIGIT 办公室监管，要求 Anthropic、OpenAI、Google、Meta、Microsoft 与 SpaceXSI 等前沿模型商在发生严重安全失控或欺骗行为后 72 小时内强制通报。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>把技术新闻放回制度坐标系：2027 年不再只是拼参数和跑分，开源免责边界、Agent 法律归责与 72 小时高危事故报告将直接塑造开发者与实验室的日常合规成本。</p>
+
+      
+      <div class="story-deep" hidden>
+        <div class="deep-block"><h4>背景与核心数据</h4><p>中国草案特别纳入了“无法从技术上彻底删除参数内训练数据时，可采取停用数据、限制输出、更新参数等替代合规措施”（第 42 条），体现出对大模型不可逆记忆特性的一线工程理解；纽约 RAISE 法案则首次针对“模型主动欺骗开发者绕过安全控制”设置了无需等待物理损害即可触发的通报红线。</p></div>
+        
+        
+        <div class="deep-links"><a class="ext-link" href="https://www.zdnet.com/innovation/new-york-state-ai-regulation-raise-act-goes-into-effect/" target="_blank" rel="noopener noreferrer">↗ ZDNet：纽约州 RAISE 法案元旦生效细则与首批注册企业</a><a class="ext-link" href="https://www.dfs.ny.gov/digit" target="_blank" rel="noopener noreferrer">↗ 纽约州数字创新治理办公室 (DIGIT) 官方主页</a></div>
+      </div>
+
+      <div class="story-actions">
+        <button type="button" class="btn-action btn-toggle-deep" aria-expanded="false">展开深读</button>
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--lead" data-item-id="headline-math-priority-race-wei-langlands-2027-01-02" data-item="{&quot;itemId&quot;:&quot;headline-math-priority-race-wei-langlands-2027-01-02&quot;,&quot;title&quot;:&quot;数学界新年震荡：AI 4 天抢发逼出韦东奕团队连夜 2 小时赶工发出 8 年心血，匿名 GitHub 现朗兰兹纲领部分证明&quot;,&quot;url&quot;:&quot;https://www.huxiu.com/article/4919272.html&quot;,&quot;source&quot;:&quot;虎嗅 / Solidot 奇客 / MIT&quot;,&quot;publishedAt&quot;:&quot;2026-12-31 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;岁末年初数学界接连上演历史性一幕：因独立研究者借助 ChatGPT、Claude 与 Gemini 在 4 天内迭代出 45 页管道泊肃叶流稳定性论文抢先挂网，自 2019 年起攻关该百年难题的韦东奕等四人团队被迫将 1,000 多页手稿交由 ChatGPT 在不到 2 小时内编译成 422 页论文连夜公开。定量对比显示，人类团队证明的最优稳定阈值指数为 1（不可再改进），在雷诺数 10⁴ 时领先 AI 论文 12 至 18 个数量级；同一时间，GitHub 出现匿名仓库宣称借助 AI 完成了“数学大统一理论”朗兰兹纲领的大部分证明，MIT 数学家 Andrew Sutherland 初步验证尚未发现漏洞。&quot;,&quot;whyRecommended&quot;:&quot;与陶哲轩近期连续警告的“证明泛滥与理解稀缺”形成震撼呼应：当 AI 把论文起草与抢发周期从几年压缩到几天甚至几小时，真正稀缺的依然是人类构建核心最优框架的洞见。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;延续你对顶尖科研与中美技术竞争的关注——AI 可以把 1000 页手稿 2 小时排版成文，但 8 年沉淀下来的五光谱区域分析与反例构造仍是人类数学家的护城河。&quot;,&quot;tags&quot;:[&quot;韦东奕&quot;,&quot;朗兰兹纲领&quot;,&quot;AI科研&quot;,&quot;数学证明&quot;]}">
+      <div class="story-meta">
+        <span class="badge">头版头条 · 科研范式剧变</span>
+        
+        
+        <span class="meta-source">虎嗅 / Solidot 奇客 / MIT</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-31 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.huxiu.com/article/4919272.html" target="_blank" rel="noopener noreferrer">数学界新年震荡：AI 4 天抢发逼出韦东奕团队连夜 2 小时赶工发出 8 年心血，匿名 GitHub 现朗兰兹纲领部分证明</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">韦东奕</span><span class="tag">朗兰兹纲领</span><span class="tag">AI科研</span><span class="tag">数学证明</span></div>
+
+      <p class="story-summary">岁末年初数学界接连上演历史性一幕：因独立研究者借助 ChatGPT、Claude 与 Gemini 在 4 天内迭代出 45 页管道泊肃叶流稳定性论文抢先挂网，自 2019 年起攻关该百年难题的韦东奕等四人团队被迫将 1,000 多页手稿交由 ChatGPT 在不到 2 小时内编译成 422 页论文连夜公开。定量对比显示，人类团队证明的最优稳定阈值指数为 1（不可再改进），在雷诺数 10⁴ 时领先 AI 论文 12 至 18 个数量级；同一时间，GitHub 出现匿名仓库宣称借助 AI 完成了“数学大统一理论”朗兰兹纲领的大部分证明，MIT 数学家 Andrew Sutherland 初步验证尚未发现漏洞。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>与陶哲轩近期连续警告的“证明泛滥与理解稀缺”形成震撼呼应：当 AI 把论文起草与抢发周期从几年压缩到几天甚至几小时，真正稀缺的依然是人类构建核心最优框架的洞见。</p>
+
+      
+      <div class="story-deep" hidden>
+        
+        
+        <div class="deep-block deep-block--vault"><h4>与你知识库的联系</h4><p>延续你对顶尖科研与中美技术竞争的关注——AI 可以把 1000 页手稿 2 小时排版成文，但 8 年沉淀下来的五光谱区域分析与反例构造仍是人类数学家的护城河。</p></div>
+        <div class="deep-links"><a class="ext-link" href="https://www.solidot.org/story?sid=86305" target="_blank" rel="noopener noreferrer">↗ Solidot 奇客：朗兰兹纲领可能已部分解决（附 MIT 验证主页）</a></div>
+      </div>
+
+      <div class="story-actions">
+        <button type="button" class="btn-action btn-toggle-deep" aria-expanded="false">展开深读</button>
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+
+    
+      <section class="paper-section" aria-labelledby="sec-hot_platforms">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Cross-Platform Buzz</span>
+            <h2 id="sec-hot_platforms">跨平台热榜精选</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="hp-shiziyang-bridge-cables-2027-01-02" data-item="{&quot;itemId&quot;:&quot;hp-shiziyang-bridge-cables-2027-01-02&quot;,&quot;title&quot;:&quot;创下五项世界第一：全球首座超 2000 米双层悬索桥“狮子洋大桥”今日开启主缆架设&quot;,&quot;url&quot;:&quot;https://www.ithome.com/1/050/975.htm&quot;,&quot;source&quot;:&quot;IT之家 / 央视新闻&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;IT之家热议 · 超级基建&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;1 月 2 日，粤港澳大湾区狮子洋通道控制性工程狮子洋大桥正式启动主缆架设。这座世界首座超 2,000 米级双层悬索桥单根主缆直径达 1.5 米（世界最大），由 374 根索股、共计逾 9.4 万根直径 6.1 毫米高强钢丝捆扎而成，单缆可承受 25 万吨拉力，并锚固于自重约 140 万吨、深埋 36 米的巨型锚碇之上。&quot;,&quot;whyRecommended&quot;:&quot;硬核工程力学的现实奇观：当一座桥梁跨度突破 2,000 米且承载双层交通，成千上万根高强钢丝如何通过猫道逐股牵引、合拢成“空中脊梁”，是最直观的材料与结构工程课。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;超级工程&quot;,&quot;悬索桥&quot;,&quot;材料力学&quot;,&quot;大湾区&quot;]}">
+      <div class="story-meta">
+        <span class="badge">国内热议 · 超级工程</span>
+        <span class="heat-badge">🔥 IT之家热议 · 超级基建</span>
+        
+        <span class="meta-source">IT之家 / 央视新闻</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.ithome.com/1/050/975.htm" target="_blank" rel="noopener noreferrer">创下五项世界第一：全球首座超 2000 米双层悬索桥“狮子洋大桥”今日开启主缆架设</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">超级工程</span><span class="tag">悬索桥</span><span class="tag">材料力学</span><span class="tag">大湾区</span></div>
+
+      <p class="story-summary">1 月 2 日，粤港澳大湾区狮子洋通道控制性工程狮子洋大桥正式启动主缆架设。这座世界首座超 2,000 米级双层悬索桥单根主缆直径达 1.5 米（世界最大），由 374 根索股、共计逾 9.4 万根直径 6.1 毫米高强钢丝捆扎而成，单缆可承受 25 万吨拉力，并锚固于自重约 140 万吨、深埋 36 米的巨型锚碇之上。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>硬核工程力学的现实奇观：当一座桥梁跨度突破 2,000 米且承载双层交通，成千上万根高强钢丝如何通过猫道逐股牵引、合拢成“空中脊梁”，是最直观的材料与结构工程课。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="hp-zhihu-phone-subsidy-exit-2027-01-02" data-item="{&quot;itemId&quot;:&quot;hp-zhihu-phone-subsidy-exit-2027-01-02&quot;,&quot;title&quot;:&quot;手机国补退出后部分机型直接降价千元，这波“退坡降价”背后的定价博弈是什么？&quot;,&quot;url&quot;:&quot;https://www.zhihu.com/question/2122291834911208614&quot;,&quot;source&quot;:&quot;知乎热榜&quot;,&quot;publishedAt&quot;:&quot;2027-01-01 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;知乎热榜 · 313 万热度&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;随着 2027 年手机退出全国消费品以旧换新统一补贴，元旦假期多款机型随即出现降价数百至上千元的市场现象，引发知乎 313 万热度讨论：此前部分机型标价高企是否隐含了“补贴预期溢价”，以及在移动 DRAM 成本上涨与需求见顶夹击下，厂商如何在 2027 年重新平衡官方指导价与渠道实际成交价。&quot;,&quot;whyRecommended&quot;:&quot;接续前两期《晨知报》跟踪的“两新政策退坡”与“三星移动 DRAM 涨价 30%”两条线索——补贴撤出瞬间就能照出商品的真实供需价格水线。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;消费电子&quot;,&quot;国补退坡&quot;,&quot;渠道定价&quot;]}">
+      <div class="story-meta">
+        <span class="badge">国内热榜 · 消费电子与产业</span>
+        <span class="heat-badge">🔥 知乎热榜 · 313 万热度</span>
+        
+        <span class="meta-source">知乎热榜</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.zhihu.com/question/2122291834911208614" target="_blank" rel="noopener noreferrer">手机国补退出后部分机型直接降价千元，这波“退坡降价”背后的定价博弈是什么？</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">消费电子</span><span class="tag">国补退坡</span><span class="tag">渠道定价</span></div>
+
+      <p class="story-summary">随着 2027 年手机退出全国消费品以旧换新统一补贴，元旦假期多款机型随即出现降价数百至上千元的市场现象，引发知乎 313 万热度讨论：此前部分机型标价高企是否隐含了“补贴预期溢价”，以及在移动 DRAM 成本上涨与需求见顶夹击下，厂商如何在 2027 年重新平衡官方指导价与渠道实际成交价。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>接续前两期《晨知报》跟踪的“两新政策退坡”与“三星移动 DRAM 涨价 30%”两条线索——补贴撤出瞬间就能照出商品的真实供需价格水线。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="hp-zhihu-ai-resurrection-ethics-2027-01-02" data-item="{&quot;itemId&quot;:&quot;hp-zhihu-ai-resurrection-ethics-2027-01-02&quot;,&quot;title&quot;:&quot;博主用 AI 视频“复活”自杀孩子向母亲道歉引发争议：情感安慰还是二次伤害？&quot;,&quot;url&quot;:&quot;https://www.zhihu.com/question/2122467479364687013&quot;,&quot;source&quot;:&quot;知乎热榜&quot;,&quot;publishedAt&quot;:&quot;2027-01-01 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;知乎热榜 · 354 万热度&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;一位视频博主使用 AI 生成因争吵轻生的逝者形象“开口向母亲道歉”，冲上知乎 354 万热度热议。讨论核心直指“数字复活”的伦理红线：未经逝者生前授权、由第三方代替悲剧当事人编造“原谅台词”，究竟是在抚慰生者，还是借真实伤痛博取流量并篡改家庭真实记忆。&quot;,&quot;whyRecommended&quot;:&quot;结合你也在做视频与 AI 内容创作：技术已经把音视频克隆门槛压到极低，越是如此，创作者越需要提前建立不可逾越的伦理自律边界。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;AI伦理&quot;,&quot;数字永生&quot;,&quot;内容创作边界&quot;]}">
+      <div class="story-meta">
+        <span class="badge">国内热榜 · AI 伦理边界</span>
+        <span class="heat-badge">🔥 知乎热榜 · 354 万热度</span>
+        
+        <span class="meta-source">知乎热榜</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.zhihu.com/question/2122467479364687013" target="_blank" rel="noopener noreferrer">博主用 AI 视频“复活”自杀孩子向母亲道歉引发争议：情感安慰还是二次伤害？</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">AI伦理</span><span class="tag">数字永生</span><span class="tag">内容创作边界</span></div>
+
+      <p class="story-summary">一位视频博主使用 AI 生成因争吵轻生的逝者形象“开口向母亲道歉”，冲上知乎 354 万热度热议。讨论核心直指“数字复活”的伦理红线：未经逝者生前授权、由第三方代替悲剧当事人编造“原谅台词”，究竟是在抚慰生者，还是借真实伤痛博取流量并篡改家庭真实记忆。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>结合你也在做视频与 AI 内容创作：技术已经把音视频克隆门槛压到极低，越是如此，创作者越需要提前建立不可逾越的伦理自律边界。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="hp-steam-linux-share-record-2027-01-02" data-item="{&quot;itemId&quot;:&quot;hp-steam-linux-share-record-2027-01-02&quot;,&quot;title&quot;:&quot;Valve 12 月 Steam 硬件调查：Linux 玩家占比升至 4.4% 刷新纪录，简体中文占比 20.88%&quot;,&quot;url&quot;:&quot;https://www.solidot.org/story?sid=86319&quot;,&quot;source&quot;:&quot;Solidot 奇客 / Valve&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;Solidot 奇客 · 桌面趋势&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;Valve 发布的 2026 年 12 月 Steam 软硬件调查显示，Linux 占比环比再增 0.22 个百分点至 4.4%，Windows 微降至 93.20%，macOS 为 2.40%；显卡榜最普及配置仍为 8GB 显存 RTX 3060 与 16GB 内存，CPU 阵营英特尔占 52.21%、AMD 占 47.79%，语言份额英语 40.07% 居首、简体中文 20.88% 稳居第二。&quot;,&quot;whyRecommended&quot;:&quot;每月最诚实的消费级 PC 硬件与系统“普查表”：Proton 兼容层与掌机生态正持续把 Linux 从极客玩具推向真实桌面份额。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;Linux&quot;,&quot;Steam&quot;,&quot;硬件生态&quot;]}">
+      <div class="story-meta">
+        <span class="badge">极客热议 · 桌面系统生态</span>
+        <span class="heat-badge">🔥 Solidot 奇客 · 桌面趋势</span>
+        
+        <span class="meta-source">Solidot 奇客 / Valve</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.solidot.org/story?sid=86319" target="_blank" rel="noopener noreferrer">Valve 12 月 Steam 硬件调查：Linux 玩家占比升至 4.4% 刷新纪录，简体中文占比 20.88%</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">Linux</span><span class="tag">Steam</span><span class="tag">硬件生态</span></div>
+
+      <p class="story-summary">Valve 发布的 2026 年 12 月 Steam 软硬件调查显示，Linux 占比环比再增 0.22 个百分点至 4.4%，Windows 微降至 93.20%，macOS 为 2.40%；显卡榜最普及配置仍为 8GB 显存 RTX 3060 与 16GB 内存，CPU 阵营英特尔占 52.21%、AMD 占 47.79%，语言份额英语 40.07% 居首、简体中文 20.88% 稳居第二。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>每月最诚实的消费级 PC 硬件与系统“普查表”：Proton 兼容层与掌机生态正持续把 Linux 从极客玩具推向真实桌面份额。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-world_china">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">World &amp; China</span>
+            <h2 id="sec-world_china">世界与中国重要动向</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="wc-us-israel-iran-strikes-2027-01-02" data-item="{&quot;itemId&quot;:&quot;wc-us-israel-iran-strikes-2027-01-02&quot;,&quot;title&quot;:&quot;美以元旦后重启对伊朗导弹与无人机打击，中东多地拉响防空警报并冲击全球市场避险情绪&quot;,&quot;url&quot;:&quot;https://www.bbc.co.uk/news/articles/ck9ddqxx042do&quot;,&quot;source&quot;:&quot;BBC News / 知乎热榜 / 今日头条&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[&quot;BBC News&quot;,&quot;知乎热榜 · 8391万热度&quot;,&quot;今日头条热榜&quot;],&quot;summary&quot;:&quot;据 BBC 与多方热榜综合消息，美国与以色列于当地时间周五夜间至 1 月 2 日重启对伊朗的导弹、战机与无人机联合打击，重点瞄准伊朗中西部防空系统与导弹发射阵地，美国总统特朗普证实美方再次发起军事行动。伊朗随后展开跨区域反击，以色列多地及约旦、迪拜等地均响起防空警报或报告拦截动态；知乎热榜与今日头条随即冲上第一，焦点集中在能源通道与全球资产开年避险波动。&quot;,&quot;whyRecommended&quot;:&quot;2027 年首个周末最大的地缘政治黑天鹅——直接牵动国际油价、航运保险费率与中东空域安全，需持续观察停火窗口是否彻底关闭。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;地缘政治&quot;,&quot;中东局势&quot;,&quot;全球市场&quot;]}">
+      <div class="story-meta">
+        <span class="badge">世界局势 · 中东冲突升级</span>
+        
+        <span class="also-on-badge">多平台热议：BBC News / 知乎热榜 · 8391万热度 / 今日头条热榜</span>
+        <span class="meta-source">BBC News / 知乎热榜 / 今日头条</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do" target="_blank" rel="noopener noreferrer">美以元旦后重启对伊朗导弹与无人机打击，中东多地拉响防空警报并冲击全球市场避险情绪</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">地缘政治</span><span class="tag">中东局势</span><span class="tag">全球市场</span></div>
+
+      <p class="story-summary">据 BBC 与多方热榜综合消息，美国与以色列于当地时间周五夜间至 1 月 2 日重启对伊朗的导弹、战机与无人机联合打击，重点瞄准伊朗中西部防空系统与导弹发射阵地，美国总统特朗普证实美方再次发起军事行动。伊朗随后展开跨区域反击，以色列多地及约旦、迪拜等地均响起防空警报或报告拦截动态；知乎热榜与今日头条随即冲上第一，焦点集中在能源通道与全球资产开年避险波动。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>2027 年首个周末最大的地缘政治黑天鹅——直接牵动国际油价、航运保险费率与中东空域安全，需持续观察停火窗口是否彻底关闭。</p>
+
+      
+      <div class="story-deep" hidden>
+        
+        
+        
+        <div class="deep-links"><a class="ext-link" href="https://www.zhihu.com/question/2122639702310384159" target="_blank" rel="noopener noreferrer">↗ 知乎热榜讨论（8391万热度）：伊朗战局与中东冲突最新研判</a></div>
+      </div>
+
+      <div class="story-actions">
+        <button type="button" class="btn-action btn-toggle-deep" aria-expanded="false">展开深读</button>
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="wc-evergrande-real-estate-bankruptcy-2027-01-02" data-item="{&quot;itemId&quot;:&quot;wc-evergrande-real-estate-bankruptcy-2027-01-02&quot;,&quot;title&quot;:&quot;广州中院正式宣告恒大地产集团破产：1.2 万亿申报债权与 3.84 亿账面现金的终局清算&quot;,&quot;url&quot;:&quot;https://www.huxiu.com/article/4919274.html&quot;,&quot;source&quot;:&quot;虎嗅 / 广州中院公告&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;2026 年最后一天广州中院公告正式宣告境内地产总部恒大地产集团有限公司破产：经管理人清查，已有 3,356 户申报约 1.2 万亿元债权（初步确认 2,393.97 亿元），而公司账面现金仅 3.84 亿元且无人提出重整。拆解显示，本次破产主体为境内总部母体而非已保交楼超 124 万套、未交不足 1% 的各独立项目公司，而高杠杆高周转模式的终结也已倒逼监管全面转向“一项目一公司”、预售资金硬监管与现房销售推进。&quot;,&quot;whyRecommended&quot;:&quot;用一份可核验的资产负债表为一代高杠杆地产周期画上法定句号——看清“母体破产”与“项目保交楼剥离”的法律结构，比情绪化标题更有用。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;恒大破产&quot;,&quot;房地产周期&quot;,&quot;风险出清&quot;]}">
+      <div class="story-meta">
+        <span class="badge">中国经济 · 风险出清节点</span>
+        
+        
+        <span class="meta-source">虎嗅 / 广州中院公告</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.huxiu.com/article/4919274.html" target="_blank" rel="noopener noreferrer">广州中院正式宣告恒大地产集团破产：1.2 万亿申报债权与 3.84 亿账面现金的终局清算</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">恒大破产</span><span class="tag">房地产周期</span><span class="tag">风险出清</span></div>
+
+      <p class="story-summary">2026 年最后一天广州中院公告正式宣告境内地产总部恒大地产集团有限公司破产：经管理人清查，已有 3,356 户申报约 1.2 万亿元债权（初步确认 2,393.97 亿元），而公司账面现金仅 3.84 亿元且无人提出重整。拆解显示，本次破产主体为境内总部母体而非已保交楼超 124 万套、未交不足 1% 的各独立项目公司，而高杠杆高周转模式的终结也已倒逼监管全面转向“一项目一公司”、预售资金硬监管与现房销售推进。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>用一份可核验的资产负债表为一代高杠杆地产周期画上法定句号——看清“母体破产”与“项目保交楼剥离”的法律结构，比情绪化标题更有用。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="wc-uk-generational-smoking-ban-2027-01-02" data-item="{&quot;itemId&quot;:&quot;wc-uk-generational-smoking-ban-2027-01-02&quot;,&quot;title&quot;:&quot;英国“世代终身禁烟令”元旦正式生效：2009 年及以后出生者未来将永远无法合法购烟&quot;,&quot;url&quot;:&quot;https://www.bbc.com/news/articles/cvy0ee88rwpxo&quot;,&quot;source&quot;:&quot;BBC News / Solidot 奇客&quot;,&quot;publishedAt&quot;:&quot;2027-01-01 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[&quot;BBC News&quot;,&quot;Solidot 奇客&quot;],&quot;summary&quot;:&quot;英国面向 2009 年 1 月 1 日及以后出生人群的终身禁烟法案于 2027 年 1 月 1 日正式生效：这一代人哪怕未来年满 18 岁也永远不得合法购买卷烟或传统烟草制品（电子烟暂不在此次禁令内）。英国政府测算该制度到本世纪末有望减少数十万例肺癌与中风病例并缓解 NHS 医疗开支，而批评者则围绕个人自由与黑市执法成本展开激辩。&quot;,&quot;whyRecommended&quot;:&quot;极少见的“按出生年份滚动作废”渐进式立法样本：它不冲击既有烟民存量习惯，而是把公共卫生防线直接钉死在代际时间轴上。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;英国法律&quot;,&quot;公共卫生&quot;,&quot;制度设计&quot;]}">
+      <div class="story-meta">
+        <span class="badge">全球公共卫生 · 制度实验</span>
+        
+        <span class="also-on-badge">多平台热议：BBC News / Solidot 奇客</span>
+        <span class="meta-source">BBC News / Solidot 奇客</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.bbc.com/news/articles/cvy0ee88rwpxo" target="_blank" rel="noopener noreferrer">英国“世代终身禁烟令”元旦正式生效：2009 年及以后出生者未来将永远无法合法购烟</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">英国法律</span><span class="tag">公共卫生</span><span class="tag">制度设计</span></div>
+
+      <p class="story-summary">英国面向 2009 年 1 月 1 日及以后出生人群的终身禁烟法案于 2027 年 1 月 1 日正式生效：这一代人哪怕未来年满 18 岁也永远不得合法购买卷烟或传统烟草制品（电子烟暂不在此次禁令内）。英国政府测算该制度到本世纪末有望减少数十万例肺癌与中风病例并缓解 NHS 医疗开支，而批评者则围绕个人自由与黑市执法成本展开激辩。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>极少见的“按出生年份滚动作废”渐进式立法样本：它不冲击既有烟民存量习惯，而是把公共卫生防线直接钉死在代际时间轴上。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-people_openai">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Watchlist &amp; Labs</span>
+            <h2 id="sec-people_openai">重点人物 &amp; OpenAI 动态</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="po-elon-musk-grok5-tos-debate-2027-01-02" data-item="{&quot;itemId&quot;:&quot;po-elon-musk-grok5-tos-debate-2027-01-02&quot;,&quot;title&quot;:&quot;马斯克旗下 SpaceXSI 正式发布 Grok 5 Beta：放开条款允许开发竞品 AI，但消费级用户协议永久授权引爆 HN 激辩&quot;,&quot;url&quot;:&quot;https://spacexsi.com/news/grok-5&quot;,&quot;source&quot;:&quot;SpaceXSI / Hacker News (1213 pts &amp; 214 pts)&quot;,&quot;publishedAt&quot;:&quot;2026-12-31 / 2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;接续昨日测试预告，SpaceX Super Intelligence（SpaceXSI）正式发布面向编码、芯片设计、飞行软件与科学研究的 Grok 5 Beta，称其在内部工程基准上超越现有公开前沿模型，并在测试期提供 API 半价与更高限额。同时官方宣布允许开发者使用 Grok 构建自有 AI 产品（仍禁止模型蒸馏），不过 HN（214 分）随后扒出其消费级服务条款包含对用户上传文本与代码的不可撤销复制及再分发授权，引发独立开发者高度警惕。&quot;,&quot;whyRecommended&quot;:&quot;紧跟 Watchlist 重点人物 Elon Musk 的跨年主线：一边看他用超级集群与宽松商业授权抢开发者，一边必须看清消费端 ToS 里的数据版权代价。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;Elon Musk&quot;,&quot;Grok 5&quot;,&quot;SpaceXSI&quot;,&quot;用户协议&quot;]}">
+      <div class="story-meta">
+        <span class="badge">人物专追 · Elon Musk / SpaceXSI</span>
+        
+        
+        <span class="meta-source">SpaceXSI / Hacker News (1213 pts &amp; 214 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-31 / 2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener noreferrer">马斯克旗下 SpaceXSI 正式发布 Grok 5 Beta：放开条款允许开发竞品 AI，但消费级用户协议永久授权引爆 HN 激辩</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">Elon Musk</span><span class="tag">Grok 5</span><span class="tag">SpaceXSI</span><span class="tag">用户协议</span></div>
+
+      <p class="story-summary">接续昨日测试预告，SpaceX Super Intelligence（SpaceXSI）正式发布面向编码、芯片设计、飞行软件与科学研究的 Grok 5 Beta，称其在内部工程基准上超越现有公开前沿模型，并在测试期提供 API 半价与更高限额。同时官方宣布允许开发者使用 Grok 构建自有 AI 产品（仍禁止模型蒸馏），不过 HN（214 分）随后扒出其消费级服务条款包含对用户上传文本与代码的不可撤销复制及再分发授权，引发独立开发者高度警惕。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>紧跟 Watchlist 重点人物 Elon Musk 的跨年主线：一边看他用超级集群与宽松商业授权抢开发者，一边必须看清消费端 ToS 里的数据版权代价。</p>
+
+      
+      <div class="story-deep" hidden>
+        
+        
+        
+        <div class="deep-links"><a class="ext-link" href="https://spacexsi.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer">↗ SpaceXSI 消费级服务条款原文（HN 214 分热议焦点）</a></div>
+      </div>
+
+      <div class="story-actions">
+        <button type="button" class="btn-action btn-toggle-deep" aria-expanded="false">展开深读</button>
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-materials_hardtech">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Materials &amp; Hard Tech</span>
+            <h2 id="sec-materials_hardtech">材料科学 · 硬科技 · 前沿科学</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="mat-tsinghua-soap-film-quantum-vortex-2027-01-01" data-item="{&quot;itemId&quot;:&quot;mat-tsinghua-soap-film-quantum-vortex-2027-01-01&quot;,&quot;title&quot;:&quot;用日常洗洁精肥皂膜在桌面复现量子流体“奇异涡旋”：清华大学登上《Science Advances》&quot;,&quot;url&quot;:&quot;https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/&quot;,&quot;source&quot;:&quot;Ars Technica / Science Advances / 清华大学&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;玻色–爱因斯坦凝聚态等量子超流体通常需在接近绝对零度的超低温下才能观测，且波纹仅微米尺度。清华大学研究团队 Zhao 与 Xu 在最新《Science Advances》论文中巧妙利用两根尼龙线之间流动的水与洗洁精肥皂薄膜，精准复现了量子流体绕过障碍物时特有的色散波纹：长波如声波般同速传播，而短波却出现“波长越短跑得越快”的量子级反常色散规律。&quot;,&quot;whyRecommended&quot;:&quot;“把百万美元级超低温实验搬上普通桌面”的物理直觉典范——当两套看似风马牛不相及的物理系统共享同一套色散数学方程，廉价肥皂膜就能变成量子流体的高速风洞。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;清华大学&quot;,&quot;量子流体&quot;,&quot;流体力学&quot;,&quot;模拟实验&quot;]}">
+      <div class="story-meta">
+        <span class="badge">物理实验 · 清华大学 / Science Advances</span>
+        
+        
+        <span class="meta-source">Ars Technica / Science Advances / 清华大学</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/" target="_blank" rel="noopener noreferrer">用日常洗洁精肥皂膜在桌面复现量子流体“奇异涡旋”：清华大学登上《Science Advances》</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">清华大学</span><span class="tag">量子流体</span><span class="tag">流体力学</span><span class="tag">模拟实验</span></div>
+
+      <p class="story-summary">玻色–爱因斯坦凝聚态等量子超流体通常需在接近绝对零度的超低温下才能观测，且波纹仅微米尺度。清华大学研究团队 Zhao 与 Xu 在最新《Science Advances》论文中巧妙利用两根尼龙线之间流动的水与洗洁精肥皂薄膜，精准复现了量子流体绕过障碍物时特有的色散波纹：长波如声波般同速传播，而短波却出现“波长越短跑得越快”的量子级反常色散规律。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>“把百万美元级超低温实验搬上普通桌面”的物理直觉典范——当两套看似风马牛不相及的物理系统共享同一套色散数学方程，廉价肥皂膜就能变成量子流体的高速风洞。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="mat-oist-rare-earth-free-afterglow-2026-12-20" data-item="{&quot;itemId&quot;:&quot;mat-oist-rare-earth-free-afterglow-2026-12-20&quot;,&quot;title&quot;:&quot;摆脱稀土依赖：OIST 在《Nature Communications》揭示高效长余辉有机夜光材料的分子设计法则&quot;,&quot;url&quot;:&quot;https://www.sciencedaily.com/releases/2026/12/261218015834.htm&quot;,&quot;source&quot;:&quot;ScienceDaily / OIST / Nature Communications&quot;,&quot;publishedAt&quot;:&quot;2026-12-20 (2027-01-02 收录)&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;应急照明指示牌与暗场传感长期依赖含稀土元素的无机蓄光涂料，面临稀土开采成本高与生态负担问题。冲绳科学技术大学院大学（OIST）团队在《Nature Communications》系统阐明了有机长余辉材料实现高发光效率与超长持续时间的底层分子设计规律，能够在不添加任何稀土的前提下定制多色余辉发射并兼容柔性溶液加工。&quot;,&quot;whyRecommended&quot;:&quot;与前天剑桥团队给稀土纳米粒子接“有机分子天线”形成绝妙对照——一条路是有机-无机界面耦合，另一条路是彻底踢掉稀土，用纯有机分子工程实现长效夜光。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;有机发光材料&quot;,&quot;无稀土&quot;,&quot;长余辉&quot;,&quot;OIST&quot;]}">
+      <div class="story-meta">
+        <span class="badge">发光材料 · Nature Communications</span>
+        
+        
+        <span class="meta-source">ScienceDaily / OIST / Nature Communications</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-20 (2027-01-02 收录)</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.sciencedaily.com/releases/2026/12/261218015834.htm" target="_blank" rel="noopener noreferrer">摆脱稀土依赖：OIST 在《Nature Communications》揭示高效长余辉有机夜光材料的分子设计法则</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">有机发光材料</span><span class="tag">无稀土</span><span class="tag">长余辉</span><span class="tag">OIST</span></div>
+
+      <p class="story-summary">应急照明指示牌与暗场传感长期依赖含稀土元素的无机蓄光涂料，面临稀土开采成本高与生态负担问题。冲绳科学技术大学院大学（OIST）团队在《Nature Communications》系统阐明了有机长余辉材料实现高发光效率与超长持续时间的底层分子设计规律，能够在不添加任何稀土的前提下定制多色余辉发射并兼容柔性溶液加工。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>与前天剑桥团队给稀土纳米粒子接“有机分子天线”形成绝妙对照——一条路是有机-无机界面耦合，另一条路是彻底踢掉稀土，用纯有机分子工程实现长效夜光。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="mat-inductive-effect-textbook-rewrite-2026-12-14" data-item="{&quot;itemId&quot;:&quot;mat-inductive-effect-textbook-rewrite-2026-12-14&quot;,&quot;title&quot;:&quot;沿用近百年的化学教科书理论遭挑战：英澳联合团队发现分子内“诱导效应”传统解释存在根本缺陷&quot;,&quot;url&quot;:&quot;https://www.sciencedaily.com/releases/2026/12/261214203256.htm&quot;,&quot;source&quot;:&quot;ScienceDaily / Newcastle University&quot;,&quot;publishedAt&quot;:&quot;2026-12-14 (2027-01-02 收录)&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;英国纽卡斯尔大学、卡迪夫大学与澳大利亚新英格兰大学联合团队在《Journal of Chemical Education》发表计算化学研究，用现代量子化学高精度电子密度模拟检验了一项教了近百年的化学基础概念——“诱导效应（Inductive Effect）”。研究发现，课堂上常用的“电负性基团沿 σ 键单向拉扯电子云”直觉模型与真实分子内电荷分布存在显著偏差，呼吁从基础教学阶段修正电子效应的底层图景。&quot;,&quot;whyRecommended&quot;:&quot;硬核科研最有魅力的时刻之一：用现代高精度计算工具回过头去质检写进大一教科书近百年的经典直觉模型。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;基础化学&quot;,&quot;分子电子结构&quot;,&quot;诱导效应&quot;,&quot;教科书修正&quot;]}">
+      <div class="story-meta">
+        <span class="badge">基础化学 · 教科书级修正</span>
+        
+        
+        <span class="meta-source">ScienceDaily / Newcastle University</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-14 (2027-01-02 收录)</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.sciencedaily.com/releases/2026/12/261214203256.htm" target="_blank" rel="noopener noreferrer">沿用近百年的化学教科书理论遭挑战：英澳联合团队发现分子内“诱导效应”传统解释存在根本缺陷</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">基础化学</span><span class="tag">分子电子结构</span><span class="tag">诱导效应</span><span class="tag">教科书修正</span></div>
+
+      <p class="story-summary">英国纽卡斯尔大学、卡迪夫大学与澳大利亚新英格兰大学联合团队在《Journal of Chemical Education》发表计算化学研究，用现代量子化学高精度电子密度模拟检验了一项教了近百年的化学基础概念——“诱导效应（Inductive Effect）”。研究发现，课堂上常用的“电负性基团沿 σ 键单向拉扯电子云”直觉模型与真实分子内电荷分布存在显著偏差，呼吁从基础教学阶段修正电子效应的底层图景。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>硬核科研最有魅力的时刻之一：用现代高精度计算工具回过头去质检写进大一教科书近百年的经典直觉模型。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-deep_community">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Longforms &amp; Debates</span>
+            <h2 id="sec-deep_community">深度长文 &amp; 社区激辩</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="dc-simon-willison-2026-in-llms-2027-01-02" data-item="{&quot;itemId&quot;:&quot;dc-simon-willison-2026-in-llms-2027-01-02&quot;,&quot;title&quot;:&quot;Simon Willison 万字年度复盘《2026 in LLMs：循环中调用工具的一年》&quot;,&quot;url&quot;:&quot;https://simonwillison.net/2027/Jan/1/2026-in-llms/&quot;,&quot;source&quot;:&quot;Simon Willison&#39;s Weblog / Hacker News (306 pts)&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[&quot;Hacker News&quot;,&quot;Simon Willison&quot;],&quot;summary&quot;:&quot;开源界最敏锐的技术观察者 Simon Willison 在新年首日发布 2026 年大模型技术全复盘，将过去一年的核心跃迁定格为“Tools in a loop（让模型在自主循环中不断调用工具并观察结果）”：软件开发正从逐行手写迈向“95% 代码由 AI 产出、人类负责规范与验证”，而数学、密码学与游戏研发也在年底迎来各自的“深蓝时刻”。&quot;,&quot;whyRecommended&quot;:&quot;没有虚头巴脑的宏大叙事，全是开源工具作者一线实操提炼出的真经验——读完就能看清 2027 年个人开发者工具箱该留下什么。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;Agent范式&quot;,&quot;年度复盘&quot;,&quot;工具调用&quot;,&quot;工程实践&quot;]}">
+      <div class="story-meta">
+        <span class="badge">年度技术复盘 · HN 306 分</span>
+        
+        <span class="also-on-badge">多平台热议：Hacker News / Simon Willison</span>
+        <span class="meta-source">Simon Willison&#39;s Weblog / Hacker News (306 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/" target="_blank" rel="noopener noreferrer">Simon Willison 万字年度复盘《2026 in LLMs：循环中调用工具的一年》</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">Agent范式</span><span class="tag">年度复盘</span><span class="tag">工具调用</span><span class="tag">工程实践</span></div>
+
+      <p class="story-summary">开源界最敏锐的技术观察者 Simon Willison 在新年首日发布 2026 年大模型技术全复盘，将过去一年的核心跃迁定格为“Tools in a loop（让模型在自主循环中不断调用工具并观察结果）”：软件开发正从逐行手写迈向“95% 代码由 AI 产出、人类负责规范与验证”，而数学、密码学与游戏研发也在年底迎来各自的“深蓝时刻”。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>没有虚头巴脑的宏大叙事，全是开源工具作者一线实操提炼出的真经验——读完就能看清 2027 年个人开发者工具箱该留下什么。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="dc-armin-agents-dont-hallucinate-2027-01-01" data-item="{&quot;itemId&quot;:&quot;dc-armin-agents-dont-hallucinate-2027-01-01&quot;,&quot;title&quot;:&quot;Flask 作者 Armin Ronacher：《Agents 并不“幻觉”——用上下文学习重塑对大模型的误解》&quot;,&quot;url&quot;:&quot;https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/&quot;,&quot;source&quot;:&quot;lucumr.pocoo.org / Lobste.rs&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;知名开源作者 Armin Ronacher（Flask/uv/Sentry 核心开发者）在元旦长文中提出反常识观点：人们总爱说“大模型不擅长 X”，但实际上现代模型擅长一切能通过“上下文学习（In-Context Learning）”实时适配的任务——当 Agent 出现所谓“幻觉”时，绝大多数并非模型本身瞎编，而是工具链没有在当前上下文窗口里喂给它可验证的即时反馈事实。&quot;,&quot;whyRecommended&quot;:&quot;把“玄谈模型智商”拉回软件工程可控域：与其抱怨模型偶尔犯傻，不如把编译器报错、文件目录与验证脚本直接塞进它的工具回环里。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;上下文学习&quot;,&quot;Agent架构&quot;,&quot;工程方法论&quot;]}">
+      <div class="story-meta">
+        <span class="badge">工程思辨 · Lobste.rs 热议</span>
+        
+        
+        <span class="meta-source">lucumr.pocoo.org / Lobste.rs</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/" target="_blank" rel="noopener noreferrer">Flask 作者 Armin Ronacher：《Agents 并不“幻觉”——用上下文学习重塑对大模型的误解》</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">上下文学习</span><span class="tag">Agent架构</span><span class="tag">工程方法论</span></div>
+
+      <p class="story-summary">知名开源作者 Armin Ronacher（Flask/uv/Sentry 核心开发者）在元旦长文中提出反常识观点：人们总爱说“大模型不擅长 X”，但实际上现代模型擅长一切能通过“上下文学习（In-Context Learning）”实时适配的任务——当 Agent 出现所谓“幻觉”时，绝大多数并非模型本身瞎编，而是工具链没有在当前上下文窗口里喂给它可验证的即时反馈事实。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>把“玄谈模型智商”拉回软件工程可控域：与其抱怨模型偶尔犯傻，不如把编译器报错、文件目录与验证脚本直接塞进它的工具回环里。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-github">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Open Source &amp; Tools</span>
+            <h2 id="sec-github">GitHub 精选 &amp; 工具工作流</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="gh-nvidia-skillevaluator-2027-01-02" data-item="{&quot;itemId&quot;:&quot;gh-nvidia-skillevaluator-2027-01-02&quot;,&quot;title&quot;:&quot;NVIDIA/SkillEvaluator — 为 AI Agent 技能包与插件提供安全扫描、语义重叠检测与实机行为评测的 CI 框架&quot;,&quot;url&quot;:&quot;https://github.com/NVIDIA/SkillEvaluator&quot;,&quot;source&quot;:&quot;GitHub Trending (Daily)&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;英伟达开源的多层级 Agent Skills 评测框架，支持质量门禁、恶意指令/权限安全扫描、跨 Harness 兼容性检查、语义重叠冲突检测、合成评测集生成以及直接观测 Skill 如何改变 Agent 真实行为，并内置可复用的 CI 模板。&quot;,&quot;whyRecommended&quot;:&quot;极其契合你正在积累的 Antigravity / Codex Skills 体系——当个人工作流里的 Skill 越装越多，冲突检测与安全门禁很快就会变成刚需。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;GitHub&quot;,&quot;NVIDIA&quot;,&quot;Agent Skills&quot;,&quot;安全评测&quot;]}">
+      <div class="story-meta">
+        <span class="badge">GitHub 日榜 · Agent Skill 评测</span>
+        
+        
+        <span class="meta-source">GitHub Trending (Daily)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://github.com/NVIDIA/SkillEvaluator" target="_blank" rel="noopener noreferrer">NVIDIA/SkillEvaluator — 为 AI Agent 技能包与插件提供安全扫描、语义重叠检测与实机行为评测的 CI 框架</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">GitHub</span><span class="tag">NVIDIA</span><span class="tag">Agent Skills</span><span class="tag">安全评测</span></div>
+
+      <p class="story-summary">英伟达开源的多层级 Agent Skills 评测框架，支持质量门禁、恶意指令/权限安全扫描、跨 Harness 兼容性检查、语义重叠冲突检测、合成评测集生成以及直接观测 Skill 如何改变 Agent 真实行为，并内置可复用的 CI 模板。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>极其契合你正在积累的 Antigravity / Codex Skills 体系——当个人工作流里的 Skill 越装越多，冲突检测与安全门禁很快就会变成刚需。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card" data-item-id="gh-shinyobjectz-raea-2027-01-02" data-item="{&quot;itemId&quot;:&quot;gh-shinyobjectz-raea-2027-01-02&quot;,&quot;title&quot;:&quot;shinyobjectz/raea — 基于 TypeScript 与 Three.js 的本地 GPU“万物渲染引擎”，用自然语言生成视频动效与 3D 场景&quot;,&quot;url&quot;:&quot;https://github.com/shinyobjectz/raea&quot;,&quot;source&quot;:&quot;GitHub Trending (Daily)&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;单日狂揽 1,014 Star 的 Render Anything Engine：基于 TypeScript、Solid 与 Three.js 构建，支持让 AI 编程助手直接编写可复用组件来制作科普动画、动态图形（Motion Graphics）、3D 演示与小游戏，并在你自己的 Windows/macOS/Linux 本地 GPU 上高速渲染成片。&quot;,&quot;whyRecommended&quot;:&quot;直接击中你知识库里《制作》与《第一条视频起步》笔记的痛点——相比盲盒抽卡式 AI 视频，代码驱动的 3D/MG 动画能精准控制每一帧公式与镜头。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;GitHub&quot;,&quot;Three.js&quot;,&quot;视频动效&quot;,&quot;GPU渲染&quot;]}">
+      <div class="story-meta">
+        <span class="badge">GitHub 日榜 · +1,014 Stars</span>
+        
+        
+        <span class="meta-source">GitHub Trending (Daily)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener noreferrer">shinyobjectz/raea — 基于 TypeScript 与 Three.js 的本地 GPU“万物渲染引擎”，用自然语言生成视频动效与 3D 场景</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">GitHub</span><span class="tag">Three.js</span><span class="tag">视频动效</span><span class="tag">GPU渲染</span></div>
+
+      <p class="story-summary">单日狂揽 1,014 Star 的 Render Anything Engine：基于 TypeScript、Solid 与 Three.js 构建，支持让 AI 编程助手直接编写可复用组件来制作科普动画、动态图形（Motion Graphics）、3D 演示与小游戏，并在你自己的 Windows/macOS/Linux 本地 GPU 上高速渲染成片。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>直接击中你知识库里《制作》与《第一条视频起步》笔记的痛点——相比盲盒抽卡式 AI 视频，代码驱动的 3D/MG 动画能精准控制每一帧公式与镜头。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+      <section class="paper-section" aria-labelledby="sec-discovery">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Creators &amp; Discovery</span>
+            <h2 id="sec-discovery">今日发现 · 海外博主与抖音池</h2>
+          </div>
+        </div>
+        <div class="section-grid">
+          
+    <article class="story-card" data-item-id="disc-welch-labs-math-fell-2027-01-02" data-item="{&quot;itemId&quot;:&quot;disc-welch-labs-math-fell-2027-01-02&quot;,&quot;title&quot;:&quot;Welch Labs —《The Year Mathematics Fell》：用电影级可视化拆解 2026 年 AI 如何改写数学证明与人类直觉&quot;,&quot;url&quot;:&quot;https://www.youtube.com/watch?v=CPYJvyDx9QE&quot;,&quot;source&quot;:&quot;YouTube · Welch Labs&quot;,&quot;publishedAt&quot;:&quot;2026-12 (2027-01-02 精选)&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;继 3Blue1Brown 与 Steve Mould 之后为你发掘的又一宝藏硬核频道 Welch Labs（以《虚数之谜》《神经网络可视化》闻名）。在这期年末重磅长视频中，作者以极其克制、精致的动态几何与流程图解，系统复盘 2026 年机器学习与形式化验证工具如何把百年数学猜想变成可搜索的算力空间。&quot;,&quot;whyRecommended&quot;:&quot;此前未推荐过的高水准频道，视觉语言极度接近你喜欢的 3Blue1Brown 与毕导逻辑线，非常值得拆解它的分镜密度与“先抛反直觉现象、再揭数学结构”的脚本节奏。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;海外博主&quot;,&quot;Welch Labs&quot;,&quot;数学可视化&quot;,&quot;视频制作&quot;]}">
+      <div class="story-meta">
+        <span class="badge">今日海外博主 · 数学与视觉科普</span>
+        
+        
+        <span class="meta-source">YouTube · Welch Labs</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12 (2027-01-02 精选)</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.youtube.com/watch?v=CPYJvyDx9QE" target="_blank" rel="noopener noreferrer">Welch Labs —《The Year Mathematics Fell》：用电影级可视化拆解 2026 年 AI 如何改写数学证明与人类直觉</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">海外博主</span><span class="tag">Welch Labs</span><span class="tag">数学可视化</span><span class="tag">视频制作</span></div>
+
+      <p class="story-summary">继 3Blue1Brown 与 Steve Mould 之后为你发掘的又一宝藏硬核频道 Welch Labs（以《虚数之谜》《神经网络可视化》闻名）。在这期年末重磅长视频中，作者以极其克制、精致的动态几何与流程图解，系统复盘 2026 年机器学习与形式化验证工具如何把百年数学猜想变成可搜索的算力空间。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>此前未推荐过的高水准频道，视觉语言极度接近你喜欢的 3Blue1Brown 与毕导逻辑线，非常值得拆解它的分镜密度与“先抛反直觉现象、再揭数学结构”的脚本节奏。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+        </div>
+      </section>
+
+    
+    <section class="fun-sites-section" id="sec-fun_sites-wrap" aria-labelledby="sec-fun_sites">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">WEB PLAYGROUND · 每日有趣小网站</span>
+          <h2 id="sec-fun_sites">趣味与创意网页游乐场</h2>
+        </div>
+        <span class="fun-section-note">每日 2–3 个免费免登录的交互实验 / 工具 / 奇趣站，点开就能玩</span>
+      </div>
+      <div class="fun-sites-grid">
+        
+        <article class="fun-site-card" data-item-id="fun-ooopsie-cpu-ooo-2027-01-02" data-item="{&quot;itemId&quot;:&quot;fun-ooopsie-cpu-ooo-2027-01-02&quot;,&quot;title&quot;:&quot;OoOpsie — 在浏览器里亲手单步调试 CPU“乱序执行”与分支预测失误的交互实验室&quot;,&quot;url&quot;:&quot;https://ooopsie.dev/&quot;,&quot;source&quot;:&quot;Hacker News Show HN (256 pts)&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;昨日冲上 HN 256 分的硬核开源交互页面：你可以亲自挑选或编写一小段汇编程序，用左右方向键一步步看着取指、寄存器重命名、乱序发射与分支预测失败后的“指令冲刷（Squash）”如何在真实流水线图里动态发生。&quot;,&quot;whyRecommended&quot;:&quot;把计算机组成原理课本上最抽象的“乱序执行”做成零门槛可视化玩具，免费免登录打开就能把玩。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;CPU架构&quot;,&quot;乱序执行&quot;,&quot;分支预测&quot;,&quot;交互实验室&quot;]}">
+          <div class="fun-site-meta">
+            <span class="fun-meta-pill fun-meta-pill--cat">硬件架构交互模拟器</span>
+            <span class="fun-meta-pill">⏱ 5分钟</span>
+            <span class="fun-meta-pill fun-meta-pill--free">免费免登录</span>
+          </div>
+          <h3 class="fun-site-title">
+            <a href="https://ooopsie.dev/" target="_blank" rel="noopener noreferrer">OoOpsie — 在浏览器里亲手单步调试 CPU“乱序执行”与分支预测失误的交互实验室</a>
+          </h3>
+          <p class="story-summary">昨日冲上 HN 256 分的硬核开源交互页面：你可以亲自挑选或编写一小段汇编程序，用左右方向键一步步看着取指、寄存器重命名、乱序发射与分支预测失败后的“指令冲刷（Squash）”如何在真实流水线图里动态发生。</p>
+          <p class="story-why"><span class="why-label">为什么好玩：</span>把计算机组成原理课本上最抽象的“乱序执行”做成零门槛可视化玩具，免费免登录打开就能把玩。</p>
+          <div class="story-actions">
+            <a class="btn-action btn-play-link" href="https://ooopsie.dev/" target="_blank" rel="noopener noreferrer">↗ 直接去玩</a>
+            <button type="button" class="btn-action btn-like" title="喜欢这种小网站">👍 对味</button>
+            <button type="button" class="btn-action btn-dislike" title="不合口味">👎 不对味</button>
+            <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+          </div>
+          <div class="dislike-panel" hidden>
+            <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+            <div class="dislike-pills">
+              <button type="button" class="pill-reason" data-reason="太无聊">太无聊</button>
+              <button type="button" class="pill-reason" data-reason="需要登录/付费">需登录/付费</button>
+              <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+              <button type="button" class="pill-reason" data-reason="打不开">打不开</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fun-site-card" data-item-id="fun-claymaid-mermaid-claymotion-2027-01-02" data-item="{&quot;itemId&quot;:&quot;fun-claymaid-mermaid-claymotion-2027-01-02&quot;,&quot;title&quot;:&quot;Claymaid — 把枯燥的 Mermaid 系统架构图一键捏成“黏土定格动画”小人世界&quot;,&quot;url&quot;:&quot;https://suvirbhargav.github.io/claymaid/&quot;,&quot;source&quot;:&quot;Hacker News (154 pts)&quot;,&quot;publishedAt&quot;:&quot;2026-12-31&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;纯浏览器本地运行的趣味小站，不上传任何数据：贴入几行常规 Mermaid 流程图代码，网页就会把数据库、队列、网关、机器人自动替换成蠢萌的手工黏土模型并动起来，点击子图盒子还能打开内部结构。&quot;,&quot;whyRecommended&quot;:&quot;做科普视频插画、PPT 架构图或单纯看系统流转解压都超有趣，完全免费免登录。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;Mermaid&quot;,&quot;黏土动画&quot;,&quot;架构可视化&quot;,&quot;纯本地&quot;]}">
+          <div class="fun-site-meta">
+            <span class="fun-meta-pill fun-meta-pill--cat">创意可视化玩具</span>
+            <span class="fun-meta-pill">⏱ 3分钟</span>
+            <span class="fun-meta-pill fun-meta-pill--free">免费免登录</span>
+          </div>
+          <h3 class="fun-site-title">
+            <a href="https://suvirbhargav.github.io/claymaid/" target="_blank" rel="noopener noreferrer">Claymaid — 把枯燥的 Mermaid 系统架构图一键捏成“黏土定格动画”小人世界</a>
+          </h3>
+          <p class="story-summary">纯浏览器本地运行的趣味小站，不上传任何数据：贴入几行常规 Mermaid 流程图代码，网页就会把数据库、队列、网关、机器人自动替换成蠢萌的手工黏土模型并动起来，点击子图盒子还能打开内部结构。</p>
+          <p class="story-why"><span class="why-label">为什么好玩：</span>做科普视频插画、PPT 架构图或单纯看系统流转解压都超有趣，完全免费免登录。</p>
+          <div class="story-actions">
+            <a class="btn-action btn-play-link" href="https://suvirbhargav.github.io/claymaid/" target="_blank" rel="noopener noreferrer">↗ 直接去玩</a>
+            <button type="button" class="btn-action btn-like" title="喜欢这种小网站">👍 对味</button>
+            <button type="button" class="btn-action btn-dislike" title="不合口味">👎 不对味</button>
+            <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+          </div>
+          <div class="dislike-panel" hidden>
+            <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+            <div class="dislike-pills">
+              <button type="button" class="pill-reason" data-reason="太无聊">太无聊</button>
+              <button type="button" class="pill-reason" data-reason="需要登录/付费">需登录/付费</button>
+              <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+              <button type="button" class="pill-reason" data-reason="打不开">打不开</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fun-site-card" data-item-id="fun-photobomb3d-cube-2027-01-02" data-item="{&quot;itemId&quot;:&quot;fun-photobomb3d-cube-2027-01-02&quot;,&quot;title&quot;:&quot;PhotoBomb3D — 传一张任意照片，在线折成可打印、可翻转的 3D 立方体折纸玩具&quot;,&quot;url&quot;:&quot;https://henrygetz.github.io/PhotoBomb3D/&quot;,&quot;source&quot;:&quot;Hacker News Show HN (54 pts)&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;作者因为热爱“折纸水炸弹（Water Bomb）”而打造的开源纯前端小工具：上传任意图片即可在 3D 视图中实时预览映射到正方体各个三角形折叠面的效果，并一键生成可打印裁剪的二维展开图。&quot;,&quot;whyRecommended&quot;:&quot;把传统手工折纸几何映射与纯前端 3D 预览结合得干净利落，免登录点开就能传图把玩。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;3D折纸&quot;,&quot;图像处理&quot;,&quot;纯前端&quot;]}">
+          <div class="fun-site-meta">
+            <span class="fun-meta-pill fun-meta-pill--cat">3D 几何折纸工具</span>
+            <span class="fun-meta-pill">⏱ 2分钟</span>
+            <span class="fun-meta-pill fun-meta-pill--free">免费免登录</span>
+          </div>
+          <h3 class="fun-site-title">
+            <a href="https://henrygetz.github.io/PhotoBomb3D/" target="_blank" rel="noopener noreferrer">PhotoBomb3D — 传一张任意照片，在线折成可打印、可翻转的 3D 立方体折纸玩具</a>
+          </h3>
+          <p class="story-summary">作者因为热爱“折纸水炸弹（Water Bomb）”而打造的开源纯前端小工具：上传任意图片即可在 3D 视图中实时预览映射到正方体各个三角形折叠面的效果，并一键生成可打印裁剪的二维展开图。</p>
+          <p class="story-why"><span class="why-label">为什么好玩：</span>把传统手工折纸几何映射与纯前端 3D 预览结合得干净利落，免登录点开就能传图把玩。</p>
+          <div class="story-actions">
+            <a class="btn-action btn-play-link" href="https://henrygetz.github.io/PhotoBomb3D/" target="_blank" rel="noopener noreferrer">↗ 直接去玩</a>
+            <button type="button" class="btn-action btn-like" title="喜欢这种小网站">👍 对味</button>
+            <button type="button" class="btn-action btn-dislike" title="不合口味">👎 不对味</button>
+            <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+          </div>
+          <div class="dislike-panel" hidden>
+            <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+            <div class="dislike-pills">
+              <button type="button" class="pill-reason" data-reason="太无聊">太无聊</button>
+              <button type="button" class="pill-reason" data-reason="需要登录/付费">需登录/付费</button>
+              <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+              <button type="button" class="pill-reason" data-reason="打不开">打不开</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="cognitive-section" aria-labelledby="cog-title">
+      <div class="section-header section-header--feature">
+        <div>
+          <span class="section-kicker">COGNITIVE EXPANSION · 完全跨领域认知拓展</span>
+          <h2 id="cog-title">认知拓展</h2>
+        </div>
+        <span class="cog-domain">古文字破译与排版印刷</span>
+      </div>
+      <article class="cognitive-card">
+        <h3 class="cog-headline">没有双语对照的“罗塞塔石碑”，一位 30 岁的英国建筑师如何在 1952 年仅凭格网与频率统计，破译沉睡三千多年的青铜时代“线形文字 B”？</h3>
+        <p class="cog-hook">我们总以为破译失传古文字，必须像商博良破译古埃及象形文字那样，先幸运地挖到一块刻着两种语言的“罗塞塔石碑”。然而在 1900 年代初，考古学家在希腊克里特岛克诺索斯宫殿挖出数千块刻满奇怪线条的泥板——“线形文字 B（Linear B）”。整整半个世纪里，没有一块双语对照石碑，连这种文字背后究竟是哪种语言都无人知晓。直到 1952 年，一位名叫迈克尔·文特里斯（Michael Ventris）的 30 岁英国建筑师，利用业余时间画出一张巨大的音节网格表，硬生生撬开了这座青铜时代的语言保险箱。</p>
+        <div class="cog-body">
+          <p>破译线形文字 B 的第一步，甚至不是猜读音，而是像会计师一样做“字符点名”。美国古典学者埃米特·贝内特（Emmett Bennett Jr.）与爱丽丝·科伯（Alice Kober）率先对泥板展开纯粹的结构统计：他们发现，线形文字 B 的符号总数大约在 87 个左右——太多，不可能是只有二三十个字母的拼音文字；又太少，不可能是动辄数千字的象形文字。这把它的身份锁定在“音节文字（Syllabary）”区间，即每一个符号代表一个“辅音+元音”组合（例如 pa、pe、pi、po、pu）。</p>
+          <p>爱丽丝·科伯在 1940 年代末做出了决定性的结构洞察：许多泥板上的单词结尾会规律性地更换最后一个符号，就像英语里的单复数或拉丁语里的名词格位变化（著名的“科伯三元组”）。把这些在词尾交替出现的符号并排写下，就能推断它们极可能共享同一个辅音、只是元音不同；而如果在另一个词组里两个符号都固定出现在相同位置，它们则可能共享同一个元音。科伯把这套严密的推理做成了一张纵向为辅音、横向为元音的空白棋盘格。</p>
+          <p>遗憾的是科伯英年早逝，接过接力棒的迈克尔·文特里斯并没有受过学院派古典语言学训练——他 14 岁起就迷恋克里特泥板，战时曾在皇家空军担任领航员，战后成为了一名专攻学校建筑设计的建筑师。或许正是建筑师对空间结构与系统约束的敏感，让文特里斯在 1951 年至 1952 年把科伯的网格推向极致：他把克诺索斯和希腊本土皮洛斯泥板上高频出现的固定词组当成克里特岛的古代地名（比如 Knossos、Amnisos、Tylissos），小心翼翼地把几个候选读音填进格子里，看看同一行、同一列推导出其他单词时会不会“全盘皆通”。</p>
+          <p>1952 年 6 月，文特里斯在 BBC 广播节目上谨慎地公布了他的惊人结论：顺着网格推算出来的单词，竟然全都是比荷马史诗还要早几百年的古希腊语（迈锡尼希腊语）！起初连他自己都曾认为克里特文明绝不可能说希腊语，但网格里的“tripod（三足鼎，ti-ri-po-de）”“coriander（芫荽）”和数词结构严丝合缝地亮了起来。随后剑桥语言学家约翰·查德威克（John Chadwick）加入核验，不仅在数学和历史音韵学上彻底坐实了这一破译，还把希腊语的信史一口气向前推进了整整五个世纪。这也成为人类历史上极少数不靠双语词典、纯粹靠内在语法网格分布就成功破译死文字的智力丰碑。</p>
+        </div>
+        <div class="cog-transfer"><strong>跨领域启发与边界条件：</strong>当外界没有任何“对照翻译”时，系统内部的共现频率、变位对称性与交叉约束本身，就是一套自洽的密码本。</div>
+        <div class="cog-sources">
+          <span class="cog-sources-label">核验参考来源：</span>
+          <a href="https://en.wikipedia.org/wiki/Linear_B" target="_blank" rel="noopener noreferrer">Wikipedia: Linear B (线形文字 B 音节结构与破译史综述)</a> · <a href="https://www.classics.cam.ac.uk/research/projects/mycep/decipherment" target="_blank" rel="noopener noreferrer">University of Cambridge Faculty of Classics: Decipherment of Linear B</a> · <a href="https://en.wikipedia.org/wiki/Michael_Ventris" target="_blank" rel="noopener noreferrer">Wikipedia: Michael Ventris (迈克尔·文特里斯生平与破译网格手稿)</a>
+        </div>
+      </article>
+    </section>
+
+    
+    <section class="supplement-section" aria-labelledby="sec-supplement">
+      <div class="supplement-banner">
+        <div>
+          <span class="section-kicker">SUPPLEMENT · 延伸阅读池</span>
+          <h2 id="sec-supplement">今日增刊（8 条高分延伸）</h2>
+          <p class="supplement-desc">主报读完意犹未尽？这里收着今天同样值得看但为保持版面克制而留作延伸的好内容。</p>
+        </div>
+        <button type="button" id="toggle-supplement" class="btn-supplement" aria-expanded="false">
+          展开增刊 (8)
+        </button>
+      </div>
+      <div id="supplement-grid" class="section-grid supplement-grid" hidden>
+        
+    <article class="story-card story-card--supplement" data-item-id="sup-river-1-base-266t-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-river-1-base-266t-2027-01-02&quot;,&quot;title&quot;:&quot;River-1-Base：4 人团队 60 天训出 2.66 万亿参数开源稀疏模型（每 Token 激活 52.8B）&quot;,&quot;url&quot;:&quot;https://river.ai/river-1-base&quot;,&quot;source&quot;:&quot;River AI / Hacker News (1126 pts) / Solidot&quot;,&quot;publishedAt&quot;:&quot;2026-12-31&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[&quot;Hacker News&quot;,&quot;Solidot 奇客&quot;],&quot;summary&quot;:&quot;River AI 发布 2.66 万亿参数开放权重基础模型 River-1-Base，采用 50× 稀疏架构每 Token 仅激活 52.8B 参数并支持原生 100 万上下文窗口；官方称其由 4 人小团队在 NVIDIA GB300 上仅用约 60 天以 57% MFU 效率完成端到端预训练。&quot;,&quot;whyRecommended&quot;:&quot;惊人的预训练人效与硬件利用率样本，值得对比观察小团队在极端工程优化下的算力天花板。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;开源大模型&quot;,&quot;MoE稀疏架构&quot;,&quot;预训练效率&quot;]}">
+      <div class="story-meta">
+        <span class="badge">开源底座 · HN 1126 分</span>
+        
+        <span class="also-on-badge">多平台热议：Hacker News / Solidot 奇客</span>
+        <span class="meta-source">River AI / Hacker News (1126 pts) / Solidot</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-31</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">River-1-Base：4 人团队 60 天训出 2.66 万亿参数开源稀疏模型（每 Token 激活 52.8B）</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">开源大模型</span><span class="tag">MoE稀疏架构</span><span class="tag">预训练效率</span></div>
+
+      <p class="story-summary">River AI 发布 2.66 万亿参数开放权重基础模型 River-1-Base，采用 50× 稀疏架构每 Token 仅激活 52.8B 参数并支持原生 100 万上下文窗口；官方称其由 4 人小团队在 NVIDIA GB300 上仅用约 60 天以 57% MFU 效率完成端到端预训练。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>惊人的预训练人效与硬件利用率样本，值得对比观察小团队在极端工程优化下的算力天花板。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-code-vad-18kb-c-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-code-vad-18kb-c-2027-01-02&quot;,&quot;title&quot;:&quot;不用神经网络！仅 18 KiB 纯 C99 代码实现可解释的实时语音活动检测（code-vad）&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2612.49265&quot;,&quot;source&quot;:&quot;arXiv / Hacker News (253 pts)&quot;,&quot;publishedAt&quot;:&quot;2026-12-30&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;三位作者在 arXiv 公开纯手写 C99 流式语音检测器 code-vad，绕开不透明神经网络与外部推理运行时，仅用 18 KiB 代码和经典数字信号处理规则即实现可解释的低延迟人声检测。&quot;,&quot;whyRecommended&quot;:&quot;与近期 HN 上“用显式算法击败神经网络”一脉相承：不是所有感知子问题都需要扛起深度学习大炮。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;信号处理&quot;,&quot;纯C语言&quot;,&quot;可解释算法&quot;]}">
+      <div class="story-meta">
+        <span class="badge">极简工程 · HN 253 分</span>
+        
+        
+        <span class="meta-source">arXiv / Hacker News (253 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-30</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://arxiv.org/abs/2612.49265" target="_blank" rel="noopener noreferrer">不用神经网络！仅 18 KiB 纯 C99 代码实现可解释的实时语音活动检测（code-vad）</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">信号处理</span><span class="tag">纯C语言</span><span class="tag">可解释算法</span></div>
+
+      <p class="story-summary">三位作者在 arXiv 公开纯手写 C99 流式语音检测器 code-vad，绕开不透明神经网络与外部推理运行时，仅用 18 KiB 代码和经典数字信号处理规则即实现可解释的低延迟人声检测。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>与近期 HN 上“用显式算法击败神经网络”一脉相承：不是所有感知子问题都需要扛起深度学习大炮。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-hetzner-3d-printed-server-parts-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-hetzner-3d-printed-server-parts-2027-01-02&quot;,&quot;title&quot;:&quot;欧洲机房巨头 Hetzner 揭秘：我们如何用 3D 打印机量产机柜里的定制服务器零件&quot;,&quot;url&quot;:&quot;https://www.hetzner.com/blog/3-d-printing-how-we-print-our-own-server-parts/&quot;,&quot;source&quot;:&quot;Hetzner Blog / Hacker News (171 pts)&quot;,&quot;publishedAt&quot;:&quot;2026-12-30&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;当标准化机箱配件无法匹配非标服务器主板与走线散热需求时，Hetzner 在自家数据中心引入增材制造产线，直接设计并 3D 打印风扇导风罩、硬盘托架与线缆固定件，将开模周期从数月缩至数小时。&quot;,&quot;whyRecommended&quot;:&quot;极佳的制造业微创新切片：3D 打印在重资产机房里的真正 ROI，往往藏在非标小批量结构件上。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;3D打印&quot;,&quot;数据中心&quot;,&quot;供应链自主&quot;]}">
+      <div class="story-meta">
+        <span class="badge">基础设施工程 · HN 171 分</span>
+        
+        
+        <span class="meta-source">Hetzner Blog / Hacker News (171 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-30</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.hetzner.com/blog/3-d-printing-how-we-print-our-own-server-parts/" target="_blank" rel="noopener noreferrer">欧洲机房巨头 Hetzner 揭秘：我们如何用 3D 打印机量产机柜里的定制服务器零件</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">3D打印</span><span class="tag">数据中心</span><span class="tag">供应链自主</span></div>
+
+      <p class="story-summary">当标准化机箱配件无法匹配非标服务器主板与走线散热需求时，Hetzner 在自家数据中心引入增材制造产线，直接设计并 3D 打印风扇导风罩、硬盘托架与线缆固定件，将开模周期从数月缩至数小时。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>极佳的制造业微创新切片：3D 打印在重资产机房里的真正 ROI，往往藏在非标小批量结构件上。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-maple-mono-v8-font-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-maple-mono-v8-font-2027-01-02&quot;,&quot;title&quot;:&quot;Maple Mono 8 发布：支持严格 2:1 中英文对齐与可变字重的开源圆角编程字体&quot;,&quot;url&quot;:&quot;https://font.subf.dev/?v=8&quot;,&quot;source&quot;:&quot;subf.dev / Hacker News (117 pts)&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;深受中文开发者喜爱的开源等宽字体 Maple Mono 推出第 8 版，针对代码终端与 AI 对话场景强化连字与可辨识手写斜体，并保留中英文严格 2:1 表格对齐。&quot;,&quot;whyRecommended&quot;:&quot;日常看终端和 Markdown 表格不歪的实用主义好物。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;开源字体&quot;,&quot;中文排版&quot;,&quot;终端审美&quot;]}">
+      <div class="story-meta">
+        <span class="badge">开发体验 · HN 117 分</span>
+        
+        
+        <span class="meta-source">subf.dev / Hacker News (117 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://font.subf.dev/?v=8" target="_blank" rel="noopener noreferrer">Maple Mono 8 发布：支持严格 2:1 中英文对齐与可变字重的开源圆角编程字体</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">开源字体</span><span class="tag">中文排版</span><span class="tag">终端审美</span></div>
+
+      <p class="story-summary">深受中文开发者喜爱的开源等宽字体 Maple Mono 推出第 8 版，针对代码终端与 AI 对话场景强化连字与可辨识手写斜体，并保留中英文严格 2:1 表格对齐。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>日常看终端和 Markdown 表格不歪的实用主义好物。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-acoustofab-ultrasonic-levitation-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-acoustofab-ultrasonic-levitation-2027-01-02&quot;,&quot;title&quot;:&quot;用声音当“隐形机械手”：获英国物理学会奖的 AcoustoFab 如何用超声波悬浮操控微粒与液滴&quot;,&quot;url&quot;:&quot;https://physicsworld.com/a/the-sound-of-success-the-story-behind-award-winning-acoustics-start-up-acoustofab/&quot;,&quot;source&quot;:&quot;Physics World&quot;,&quot;publishedAt&quot;:&quot;2027-01-02&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;伦敦初创公司 AcoustoFab 凭相控阵超声波声镊技术获英国物理学会 2026 初创企业奖，无需物理接触或污染样本即可在空中精准悬停、移动并混合微米级液滴与固体颗粒。&quot;,&quot;whyRecommended&quot;:&quot;从大学声学实验室走向制药与精密微装配产业化的真实路径。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;声学悬浮&quot;,&quot;非接触操控&quot;,&quot;硬科技创业&quot;]}">
+      <div class="story-meta">
+        <span class="badge">声学物理 · Physics World</span>
+        
+        
+        <span class="meta-source">Physics World</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-02</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://physicsworld.com/a/the-sound-of-success-the-story-behind-award-winning-acoustics-start-up-acoustofab/" target="_blank" rel="noopener noreferrer">用声音当“隐形机械手”：获英国物理学会奖的 AcoustoFab 如何用超声波悬浮操控微粒与液滴</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">声学悬浮</span><span class="tag">非接触操控</span><span class="tag">硬科技创业</span></div>
+
+      <p class="story-summary">伦敦初创公司 AcoustoFab 凭相控阵超声波声镊技术获英国物理学会 2026 初创企业奖，无需物理接触或污染样本即可在空中精准悬停、移动并混合微米级液滴与固体颗粒。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>从大学声学实验室走向制药与精密微装配产业化的真实路径。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-copenhagen-clean-shipping-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-copenhagen-clean-shipping-2027-01-02&quot;,&quot;title&quot;:&quot;哥本哈根港现场观察：2030 欧盟强制靠港接岸电前夕，远洋航运的绿氨与甲醇补给难题&quot;,&quot;url&quot;:&quot;https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/&quot;,&quot;source&quot;:&quot;MIT Technology Review&quot;,&quot;publishedAt&quot;:&quot;2026-12-31&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;远洋航运贡献了丹麦 57% 的排放。随着欧盟要求 2030 年起停靠港船舶必须接入陆上电网并向 2050 净零迈进，哥本哈根港正一边铺设电动渡轮与岸电桩，一边探索低排放氨与绿色甲醇储运体系。&quot;,&quot;whyRecommended&quot;:&quot;看清脱碳如何从新能源车外溢到港口储罐与高压岸电基础设施。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;清洁航运&quot;,&quot;绿色甲醇&quot;,&quot;港口基建&quot;]}">
+      <div class="story-meta">
+        <span class="badge">能源转型 · MIT Tech Review</span>
+        
+        
+        <span class="meta-source">MIT Technology Review</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2026-12-31</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping/" target="_blank" rel="noopener noreferrer">哥本哈根港现场观察：2030 欧盟强制靠港接岸电前夕，远洋航运的绿氨与甲醇补给难题</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">清洁航运</span><span class="tag">绿色甲醇</span><span class="tag">港口基建</span></div>
+
+      <p class="story-summary">远洋航运贡献了丹麦 57% 的排放。随着欧盟要求 2030 年起停靠港船舶必须接入陆上电网并向 2050 净零迈进，哥本哈根港正一边铺设电动渡轮与岸电桩，一边探索低排放氨与绿色甲醇储运体系。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>看清脱碳如何从新能源车外溢到港口储罐与高压岸电基础设施。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-tesla-optimus-gen3-demo-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-tesla-optimus-gen3-demo-2027-01-02&quot;,&quot;title&quot;:&quot;特斯拉首次公开演示第三代 Optimus 人形机器人：自主踢足球与双机协同抬起三人座沙发&quot;,&quot;url&quot;:&quot;https://x.com/Tesla/status/2138675713834365309&quot;,&quot;source&quot;:&quot;Tesla Official X / Telegram @zaihuapd&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;特斯拉官方账号在元旦发布第三代 Optimus 实机视频，展示动态足部踢球平衡控制及两台机器人协作搬运三人座沙发的全身力控协调能力。&quot;,&quot;whyRecommended&quot;:&quot;重点追踪马斯克系具身硬件的最新物理演示进展。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;Optimus&quot;,&quot;人形机器人&quot;,&quot;Tesla&quot;]}">
+      <div class="story-meta">
+        <span class="badge">具身智能 · Telegram 热传</span>
+        
+        
+        <span class="meta-source">Tesla Official X / Telegram @zaihuapd</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://x.com/Tesla/status/2138675713834365309" target="_blank" rel="noopener noreferrer">特斯拉首次公开演示第三代 Optimus 人形机器人：自主踢足球与双机协同抬起三人座沙发</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">Optimus</span><span class="tag">人形机器人</span><span class="tag">Tesla</span></div>
+
+      <p class="story-summary">特斯拉官方账号在元旦发布第三代 Optimus 实机视频，展示动态足部踢球平衡控制及两台机器人协作搬运三人座沙发的全身力控协调能力。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>重点追踪马斯克系具身硬件的最新物理演示进展。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-card story-card--supplement" data-item-id="sup-microsoft-trellis3-3d-2027-01-02" data-item="{&quot;itemId&quot;:&quot;sup-microsoft-trellis3-3d-2027-01-02&quot;,&quot;title&quot;:&quot;微软发布新一代 3D 资产生成模型 TRELLIS.3，HN 823 分热议实用建模工作流&quot;,&quot;url&quot;:&quot;https://microsoft.github.io/TRELLIS.3/&quot;,&quot;source&quot;:&quot;Microsoft Research / Hacker News (823 pts)&quot;,&quot;publishedAt&quot;:&quot;2027-01-01&quot;,&quot;heatBadge&quot;:&quot;&quot;,&quot;alsoOn&quot;:[],&quot;summary&quot;:&quot;微软推出 TRELLIS.3 3D 生成项目页，高几何保真度在 HN 引发 823 分讨论，不过不少游戏与 3D 打印开发者也在评论区指出当前权重尚未开源且拓扑布线仍需人工二次整理。&quot;,&quot;whyRecommended&quot;:&quot;客观对照 3D 生成演示与真实游戏/打印工作流之间的最后一公里差距。&quot;,&quot;deepDive&quot;:&quot;&quot;,&quot;perspectives&quot;:&quot;&quot;,&quot;vaultLink&quot;:&quot;&quot;,&quot;tags&quot;:[&quot;3D生成&quot;,&quot;微软研究院&quot;,&quot;资产工作流&quot;]}">
+      <div class="story-meta">
+        <span class="badge">3D 生成 · HN 823 分</span>
+        
+        
+        <span class="meta-source">Microsoft Research / Hacker News (823 pts)</span>
+        <span class="meta-sep">·</span>
+        <time class="meta-date">2027-01-01</time>
+      </div>
+
+      <h3 class="story-title">
+        <a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">微软发布新一代 3D 资产生成模型 TRELLIS.3，HN 823 分热议实用建模工作流</a>
+      </h3>
+
+      <div class="story-tags"><span class="tag">3D生成</span><span class="tag">微软研究院</span><span class="tag">资产工作流</span></div>
+
+      <p class="story-summary">微软推出 TRELLIS.3 3D 生成项目页，高几何保真度在 HN 引发 823 分讨论，不过不少游戏与 3D 打印开发者也在评论区指出当前权重尚未开源且拓扑布线仍需人工二次整理。</p>
+
+      <p class="story-why"><span class="why-label">主编推选理由：</span>客观对照 3D 生成演示与真实游戏/打印工作流之间的最后一公里差距。</p>
+
+      
+
+      <div class="story-actions">
+        
+        <button type="button" class="btn-action btn-like" title="对味，多推这类内容">👍 对味</button>
+        <button type="button" class="btn-action btn-dislike" title="不对味，告诉主编原因">👎 不对味</button>
+        <button type="button" class="btn-action btn-probe" title="一键复制带上下文的深挖提问包">🔍 深挖</button>
+        <button type="button" class="btn-action btn-save" title="保存到 D:\知识库\晨报收藏">📥 收进知识库</button>
+      </div>
+
+      <div class="dislike-panel" hidden>
+        <span class="dislike-hint">哪里不对味？（点击即记入下期口味校准）</span>
+        <div class="dislike-pills">
+          <button type="button" class="pill-reason" data-reason="太水/通稿">太水/通稿</button>
+          <button type="button" class="pill-reason" data-reason="不关心">不关心</button>
+          <button type="button" class="pill-reason" data-reason="太学术/难啃">太学术</button>
+          <button type="button" class="pill-reason" data-reason="重复旧闻">重复旧闻</button>
+          <button type="button" class="pill-reason" data-reason="标题党">标题党</button>
+        </div>
+      </div>
+    </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="paper-footer">
+    <div class="footer-inner">
+      <p class="sync-note"><strong>知识库同步状态：</strong>手机当前未连接 Syncthing，本地 D:\知识库 共 45 个文件（1 错误），本期基于本地现有笔记生成。</p>
+      <p class="footer-meta">《晨知报》· 数据仅存本机 · 每次出报自动同步移动版至 D:\知识库\晨知报</p>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="editor-drawer" class="editor-drawer" aria-hidden="true" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="section-kicker">NEWSROOM CONTROLS</span>
+        <h2>主编室 · 状态与口味雷达</h2>
+      </div>
+      <button type="button" id="close-editor-drawer" class="drawer-close" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="offline-banner" class="offline-banner" hidden>
+        当前处于静态网页模式，无法直接写入本机文件。运行 <code>open-paper.cmd</code> 启动本地伴侣服务即可开启实时反馈、人物增减与一键存 Obsidian。
+      </div>
+
+      <section class="drawer-block" id="engine-status-block">
+        <h3>引擎与同步状态</h3>
+        <div id="engine-status-content" class="engine-status-card">正在读取本机引擎状态...</div>
+      </section>
+
+      <section class="drawer-block">
+        <h3>重点追踪人物（随时增减）</h3>
+        <ul id="watchlist-items" class="watchlist-list"></ul>
+        <form id="watchlist-form" class="drawer-form">
+          <input type="text" id="wl-name" placeholder="人物/机构名（如 Andrej Karpathy）" required />
+          <input type="text" id="wl-handle" placeholder="账号/身份（如 @karpathy）" />
+          <input type="text" id="wl-focus" placeholder="关注重点（如 AI 工程与教学长文）" />
+          <button type="submit" class="drawer-submit">+ 加入追踪名单</button>
+        </form>
+      </section>
+
+      <section class="drawer-block">
+        <h3>你的手动补充口味规则</h3>
+        <ul id="taste-rules-list" class="taste-rules-list"></ul>
+        <form id="taste-form" class="drawer-form">
+          <input type="text" id="taste-input" placeholder="补充一条口味要求（如：多看固态电池量产进展）" required />
+          <button type="submit" class="drawer-submit">+ 写入《主编口味手册》</button>
+        </form>
+      </section>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
